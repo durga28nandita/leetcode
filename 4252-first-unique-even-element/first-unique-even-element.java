@@ -1,16 +1,16 @@
 class Solution {
     public int firstUniqueEven(int[] nums) {
-        HashMap<Integer,Integer> map=new HashMap<>();
-        for(int i=0;i<nums.length;i++)
+        int []f=new int[101];
+        for(int i:nums)
         {
-            if(nums[i]%2==0)
+            if(i%2==0)
             {
-                map.put(nums[i],map.getOrDefault(nums[i],0)+1);
+                f[i]++;
             }
         }
         for(int j:nums)
         {
-            if(j%2==0 && map.get(j)==1)
+            if(j%2==0 && f[j]==1)
             {
                 return j;
             }
